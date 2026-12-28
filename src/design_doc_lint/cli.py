@@ -32,6 +32,8 @@ def _load_config(explicit: str | None) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    if hasattr(sys.stdout, 'reconfigure'):
+        sys.stdout.reconfigure(encoding='utf-8', errors='replace')
     parser = argparse.ArgumentParser(
         prog="design-doc-lint",
         description="Lint Architecture RFCs, ADRs, and System Design docs for missing sections, unquantified scale claims, broken Mermaid, and capacity math mismatches.",

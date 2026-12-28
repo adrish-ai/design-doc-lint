@@ -1,4 +1,5 @@
 import json
+import os
 import subprocess
 import sys
 import unittest
@@ -41,7 +42,7 @@ class TestDesignDocLint(unittest.TestCase):
         self.assertGreater(len(sarif["runs"][0]["results"]), 4)
 
     def test_cli_exit_codes_and_json_mode(self):
-        env = {"PYTHONPATH": str(ROOT / "src")}
+        env = {**os.environ, "PYTHONPATH": str(ROOT / "src"), "PYTHONUTF8": "1"}
         p_ok = subprocess.run(
             [sys.executable, "-m", "design_doc_lint.cli", str(ROOT / "examples" / "good-rate-limiter-rfc.md"), "--strict"],
             capture_output=True, text=True, env=env,
